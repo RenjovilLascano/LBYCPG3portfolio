@@ -27,3 +27,32 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.4 });
 
 sections.forEach(section => observer.observe(section));
+
+// Dark Mode Toggle
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-bs-theme') || 'light';
+    html.setAttribute('data-bs-theme', current === 'dark' ? 'light' : 'dark');
+    themeToggle.textContent = current === 'dark' ? 'Dark Mode' : 'Light Mode';
+  });
+}
+
+// Copy Email to Clipboard
+const copyEmailBtn = document.getElementById('copyEmailBtn');
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const emailToCopy = copyEmailBtn.getAttribute('data-email');
+    navigator.clipboard.writeText(emailToCopy).then(() => {
+      const originalText = copyEmailBtn.textContent;
+      copyEmailBtn.textContent = 'Copied!';
+      setTimeout(() => {
+        copyEmailBtn.textContent = originalText;
+      }, 2000);
+    }).catch(err => {
+      console.error('Failed to copy: ', err);
+    });
+  });
+}

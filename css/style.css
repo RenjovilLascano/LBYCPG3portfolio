@@ -17,7 +17,39 @@
 
   /* Custom Portfolio Variables */
   --portfolio-section-gap:  7rem;
-  --nav-bg-solid:           #F2EFE9;
+  
+  /* Custom Theme Tokens for Light Mode */
+  --custom-bg-paper:        #FAF8F5;
+  --custom-bg-paper-alt:    #F2EFE9;
+  --custom-text-earth:      #3A352F;
+  --custom-text-muted:      #66605A;
+  --custom-nav-bg:          #F2EFE9;
+  --custom-badge-border:    #C4BCB3;
+  --custom-overlay-start:   rgba(250, 248, 245, 0.4);
+  --custom-overlay-mid:     rgba(250, 248, 245, 0);
+  --custom-overlay-end:     rgba(250, 248, 245, 1);
+  --custom-photobooth-bg:   #EAE6DF;
+  --custom-photobooth-border: #D5CFC6;
+}
+
+/* Dark Mode Overrides */
+[data-bs-theme='dark'] {
+  --bs-primary:             #C4BCB3;
+  --bs-secondary:           #EAE6DF;
+  --bs-body-bg:             #1C1A18;
+  --bs-body-color:          #D5CFC6;
+  
+  --custom-bg-paper:        #1C1A18;
+  --custom-bg-paper-alt:    #2A2724;
+  --custom-text-earth:      #FAF8F5;
+  --custom-text-muted:      #C4BCB3;
+  --custom-nav-bg:          #2A2724;
+  --custom-badge-border:    #5C554B;
+  --custom-overlay-start:   rgba(28, 26, 24, 0.6);
+  --custom-overlay-mid:     rgba(28, 26, 24, 0.2);
+  --custom-overlay-end:     rgba(28, 26, 24, 1);
+  --custom-photobooth-bg:   #2A2724;
+  --custom-photobooth-border: #3A352F;
 }
 
 /* ================================================================
@@ -39,19 +71,19 @@ body {
 }
 
 .text-earth {
-  color: #3A352F !important;
+  color: var(--custom-text-earth) !important;
 }
 
 .text-muted-dark {
-  color: #66605A !important;
+  color: var(--custom-text-muted) !important;
 }
 
 .bg-paper {
-  background-color: #FAF8F5;
+  background-color: var(--custom-bg-paper);
 }
 
 .bg-paper-alt {
-  background-color: #F2EFE9;
+  background-color: var(--custom-bg-paper-alt);
 }
 
 .letter-spacing-wide {
@@ -61,10 +93,15 @@ body {
 /* Custom Badges */
 .badge-earth {
   background-color: transparent;
-  color: #5C554B;
-  border: 1px solid #C4BCB3;
+  color: var(--custom-text-earth);
+  border: 1px solid var(--custom-badge-border);
   font-weight: 400;
   padding: 0.6em 1em;
+}
+
+.badge-earth:hover {
+  background-color: var(--bs-primary);
+  color: var(--bs-body-bg);
 }
 
 /* ================================================================
@@ -84,19 +121,19 @@ body {
   background-color: transparent;
 }
 .transition-nav.nav-scrolled {
-  background-color: var(--nav-bg-solid);
+  background-color: var(--custom-nav-bg);
   padding: 1rem 0;
   box-shadow: 0 2px 10px rgba(0,0,0,0.03);
 }
 .navbar-brand {
-  color: #3A352F !important;
+  color: var(--custom-text-earth) !important;
 }
 .nav-link {
-  color: #66605A !important;
+  color: var(--custom-text-muted) !important;
   font-size: 0.9rem;
 }
 .nav-link:hover, .nav-link.active {
-  color: #3A352F !important;
+  color: var(--custom-text-earth) !important;
 }
 
 /* Hero Section (requires a nature/tree image in assets) */
@@ -106,14 +143,17 @@ body {
 .hero-bg-overlay {
   position: absolute;
   top: 0; left: 0; width: 100%; height: 100%;
-  background: linear-gradient(to bottom, rgba(250, 248, 245, 0.4) 0%, rgba(250, 248, 245, 0) 50%, rgba(250, 248, 245, 1) 100%);
+  background: linear-gradient(to bottom, var(--custom-overlay-start) 0%, var(--custom-overlay-mid) 50%, var(--custom-overlay-end) 100%);
+}
+.hero-subtitle {
+  max-width: 600px;
 }
 
 /* Photo Booth Image Layout */
 .photobooth-img {
-  background-color: #EAE6DF;
+  background-color: var(--custom-photobooth-bg);
   padding: 8px; /* acts as the polaroid white border */
-  border: 1px solid #D5CFC6;
+  border: 1px solid var(--custom-photobooth-border);
   box-shadow: 2px 4px 12px rgba(0,0,0,0.06);
   aspect-ratio: 3/4;
   object-fit: cover;
