@@ -1,0 +1,1342 @@
+
+LBYCPG3
+Online Technologies Laboratory
+Student Portfolio Website
+Bootstrap 5 via CDN  |  Figma  |  VS Code  |  GitHub  |  Vercel
+
+Course
+Online Technologies Laboratory
+Activity
+Laboratory Activity 7 (Part II)
+Duration
+3 Hours (180 minutes)
+Prerequisites
+Basic HTML, CSS, and introductory Bootstrap 5 knowledge
+Environment
+MS Windows laboratory computers
+Tools Required
+VS Code (pre-installed), Figma free account, GitHub free account, Vercel free account, web browser
+Node.js
+Not required. Bootstrap is loaded via CDN.
+Deliverable
+Live Vercel URL of deployed student portfolio website + GitHub repository link
+
+
+1. Laboratory Overview
+This laboratory drill guides students through an industry-aligned workflow for designing and deploying a Bootstrap 5 website using only free tools that require no software installation on the laboratory computer. Bootstrap is loaded via its official Content Delivery Network (CDN) links, eliminating any need for Node.js, npm, or a build pipeline. All editing is done in VS Code, which is assumed to be pre-installed on laboratory machines. Version control is managed through GitHub, and the finished site is deployed to Vercel's free hosting platform.
+The exercise produces a Student Portfolio website with six sections: navigation, hero, projects, skills, about, and contact. The complete workflow mirrors how front-end projects are prototyped and shipped in small teams and freelance contexts, making it directly applicable beyond the classroom.
+1.1 Learning Objectives
+Upon completing this drill, students will be able to:
+	•	Create a professional student portfolio wireframe using Figma's free Starter tier
+	•	Apply AI-assisted layout plugins in Figma to accelerate the wireframing phase
+	•	Define and document a design token set in Figma Styles and map tokens to Bootstrap 5 CSS custom properties
+	•	Use Figma-to-code plugins (Locofy Lightning or Anima) to generate Bootstrap 5 HTML scaffolding
+	•	Critically review and correct AI-generated HTML against Bootstrap 5 best practices
+	•	Structure a multi-file Bootstrap 5 project using VS Code without a build tool or administrator rights
+	•	Integrate Bootstrap 5 components and utilities via CDN to build a fully responsive portfolio layout
+	•	Override Bootstrap's default appearance using CSS custom properties in a linked stylesheet
+	•	Manage project files and history using Git and GitHub from within VS Code
+	•	Deploy a static website to Vercel's free edge hosting platform via GitHub integration
+	•	Implement and document the modern design-to-development pipeline used in industry
+1.2 Why CDN Instead of npm
+In a Node.js and Vite workflow, Bootstrap is installed as a local package and compiled from Sass source files. This approach offers smaller bundle sizes and deeper customization, but it requires administrator rights to install Node.js and write to system directories. In a shared laboratory environment where students do not have administrator access, the CDN approach is the correct and practical choice.
+The Bootstrap CDN delivers the compiled CSS and JavaScript directly from jsDelivr's global network. No installation, no terminal commands, and no build step are required. The resulting site loads Bootstrap identically to the compiled approach for portfolio-scale projects. CSS custom properties are used in place of Sass variable overrides to achieve the same branding effect at runtime.
+
+CDN vs. npm: When Each Is Appropriate
+CDN: Suitable for static sites, prototypes, lab exercises, and projects where a build pipeline is unavailable. npm + Vite + Sass: Suitable for production projects requiring custom component bundles, tree-shaking, and design-system-level theming. This drill uses the CDN approach. The skills learned are directly transferable to the npm workflow.
+
+1.3 Portfolio Website Sections
+Section
+Content Description
+Bootstrap 5 Component Used
+Navbar
+Site logo, navigation links, mobile collapse toggle
+navbar, navbar-expand-lg, collapse
+Hero
+Full-viewport welcome with name, tagline, and two CTAs
+d-flex, min-vh-100, display heading
+About
+Short biography paragraph and a skills badge row
+row, col, badge
+Projects
+Three project cards: image, title, tags, action buttons
+card, row-cols, g-4
+Skills
+Skill name and animated progress bar per skill
+progress, progressbar, aria
+Contact
+Name, email, message form with a submit button
+form, form-control, input-group
+
+1.4 Time Allocation
+Phase 1
+Figma Wireframe and Design Token Definition (45 min)
+Phase 2
+Project Folder Setup and CDN Integration in VS Code (20 min)
+Phase 3
+Figma-to-Code Export, Review, and Transfer (25 min)
+Phase 4
+Building the Portfolio with Bootstrap 5 (60 min)
+Phase 5
+GitHub Version Control and Vercel Deployment (20 min)
+Buffer
+Testing, checklist review, and submission (10 min)
+
+1.5 Environment Constraints and Solutions
+Constraint
+Impact
+Used in This Drill
+No administrator rights
+Cannot install Node.js or npm
+Bootstrap loaded via jsDelivr CDN; no install needed
+No Node.js
+Cannot run Vite, webpack, or npm scripts
+Plain HTML + CSS + JS files; no build step
+No Sass compiler
+Cannot compile custom.scss
+CSS custom properties override Bootstrap tokens at runtime
+Shared Windows machines
+No persistent user profile between sessions
+All work saved to a USB drive or synced to GitHub immediately
+No local web server required
+Browser can open index.html directly
+VS Code Live Server extension (user-level install, no admin needed)
+
+Save Frequently to GitHub
+Laboratory computers may be reset between sessions. Commit and push your work to GitHub at the end of every task block. Do not rely solely on saving to the local hard drive.
+
+
+PHASE 1 of 5   |   Figma Wireframe and Design System   |   45 minutes
+
+2. Phase 1 - Figma Wireframe and Design System
+Figma is the industry-standard collaborative interface design tool. Its free Starter plan provides unlimited personal projects, community plugins, the Dev Mode inspector, and the built-in AI layout feature needed for this drill. All Figma work is done in the browser; no desktop installation is required. This makes it fully compatible with the laboratory environment.
+2.1 Figma Account and File Setup
+	•	Open a browser and navigate to figma.com. Click Get started for free. Sign in with your Google account or create a new account using your institutional email address.
+	•	In the Figma home dashboard, click the + New design file button.
+	•	Double-click the untitled file name at the top of the screen and rename it: StudentPortfolio_YourName.
+	•	Inside the file, locate the Pages panel on the left. Rename Page 1 to Wireframe. Click the + icon to add a second page and name it Design Tokens.
+	•	On the Wireframe page, press F to activate the Frame tool. In the right-hand Design panel, select Desktop under the Frame preset section (1440 x 1024 pixels). Name the frame Desktop_Wireframe by double-clicking its name in the Layers panel.
+	•	Press F again and select iPhone 14 Max (430 x 932 pixels). Name this frame Mobile_Wireframe. Place it to the right of the desktop frame.
+
+Figma Free Tier Limit
+The Figma free Starter plan allows up to 3 active design files. Keep all work for this drill within the single StudentPortfolio_YourName file across multiple pages (Wireframe, Design Tokens) to avoid reaching the limit.
+
+2.2 Installing the Wireframe Plugin
+	•	With the Figma file open, press Ctrl+/ to open the Quick Actions search bar.
+	•	Type Wireframe and select the plugin named Wireframe by UX Tools from the search results. Click Run or Install.
+	•	Once installed, access it from the toolbar: Main Menu (top left) > Plugins > Wireframe.
+	•	With your Desktop_Wireframe frame selected, open the Wireframe plugin. From the component panel, drag and drop the following placeholder components onto your frame in order from top to bottom:
+	•	Navigation Bar
+	•	Hero / Banner
+	•	Three-column Card Grid
+	•	Two-column Content Row (for About and Skills)
+	•	Form Block (for Contact)
+	•	Footer
+
+Tip: Using Figma AI Make Designs
+Figma's built-in AI feature can generate a layout from a text prompt. Click the Figma logo at the top left, select Make designs, and enter a prompt such as: Create a responsive student portfolio page with a hero section, three project cards, a skills section with progress bars, and a contact form. Use the output as a reference on a separate page named AI_Draft. Do not use AI output directly as your final design.
+
+2.3 Constructing the Desktop Wireframe
+Using the wireframe components as a base, refine the Desktop_Wireframe frame to include the following structure. Use the Auto Layout tool (Shift+A) to create vertically stacked sections:
+Navbar (height: 64px, full width)
+	•	Left side: Text placeholder reading YourName.dev. Style it bold.
+	•	Right side: Four text links labeled About, Projects, Skills, and Contact.
+	•	Apply Auto Layout with Horizontal direction and Space Between alignment.
+Hero Section (height: 900px)
+	•	Background: dark rectangle (#0F172A or similar dark color token).
+	•	Center-aligned text stack: H1 placeholder (Your Full Name), H2 placeholder (Front-End Developer and Student), one paragraph placeholder.
+	•	Two side-by-side button placeholders: View My Work (filled) and Download CV (outlined).
+Projects Section
+	•	Section heading: Projects.
+	•	Three equal-width card placeholders. Each card contains: a 16:9 image rectangle, a title text, a two-line description text, three small tag rectangles, and two button placeholders.
+About and Skills Section (two-column)
+	•	Left column: About heading, two-paragraph body text placeholder.
+	•	Right column: Skills heading, four rows each with a label and a horizontal bar representing a progress bar.
+Contact Section
+	•	Centered form with four fields: Name input, Email input, Message textarea, and a Submit button.
+	•	Row of three social icon placeholder circles below the form (GitHub, LinkedIn, Email).
+
+
+2.4 Defining Design Tokens in Figma Styles
+Design tokens are the named values for color, typography, and spacing that serve as the single source of truth shared between design and code. In this step you define tokens as Figma Styles on the Design Tokens page, then map them to Bootstrap 5 CSS custom properties in Phase 4.
+Creating Color Styles
+	•	Switch to the Design Tokens page in your Figma file.
+	•	In the right-hand Design panel, scroll down to Local styles. Click the + icon next to it and select Color style.
+	•	Create the following five color styles with these names and values. Choose your own hex values or use the examples provided:
+
+Token Name
+Example Hex Value
+Purpose
+brand/primary
+#2563EB
+Main accent color for buttons, links, and highlights
+brand/secondary
+#7C3AED
+Supporting accent for badges and tags
+neutral/900
+#111827
+Primary text and dark backgrounds
+neutral/100
+#F9FAFB
+Page background and light section fills
+neutral/white
+#FFFFFF
+Card backgrounds and form fields
+
+	•	Apply these color styles to the corresponding elements in your Desktop_Wireframe.
+Creating Text Styles
+	•	Click + next to Local styles and select Text style.
+	•	Create the following text styles. Use any Google Font for the display family (examples are provided):
+
+Token Name
+Size
+Weight
+Font
+display/hero
+64px
+Bold (700)
+Your chosen display font, e.g. Inter or Syne
+display/h2
+40px
+Bold (700)
+Same display font
+display/h3
+24px
+SemiBold (600)
+Same display font
+body/regular
+16px
+Regular (400)
+Body font, e.g. Inter or DM Sans
+body/small
+14px
+Regular (400)
+Same body font
+body/label
+12px
+Medium (500)
+Same body font, for tags and labels
+
+2.5 Token-to-CSS Mapping Worksheet
+Record the hex values you chose in Figma in the Your Value column below. You will use these values in Phase 4 to write your custom CSS overrides. Keep this table as a reference throughout the drill.
+
+Figma Token
+CSS Custom Property
+Bootstrap 5 Component Affected
+Your Value
+brand/primary
+--bs-primary
+Buttons, links, badges, progress bars
+
+brand/secondary
+--bs-secondary
+Secondary buttons and badges
+
+neutral/900
+--bs-body-color
+All body text
+
+neutral/100
+--bs-body-bg
+Page background
+
+neutral/white
+--bs-card-bg
+Card and form backgrounds
+
+display/hero
+--bs-font-sans-serif
+Heading font family
+
+border-radius
+--bs-border-radius
+Cards, buttons, inputs
+
+border-radius-lg
+--bs-border-radius-lg
+Large cards and modals
+
+
+2.6 Using Figma-to-Code Plugins
+Figma-to-code plugins generate HTML and CSS scaffolding directly from your Figma frames. The output is used as a starting draft that must be reviewed and corrected before use. Two plugins are available on the free tier.
+Option A: Locofy Lightning (Recommended for Bootstrap 5)
+	•	Open your Figma file. Press Ctrl+/ and search for Locofy Lightning. Click Install, then Run.
+	•	Create a free account at locofy.ai using your institutional or personal email address.
+	•	Select the Desktop_Wireframe frame in the Layers panel. In the Locofy panel that appears on the right, configure the following export settings:
+	•	Framework: HTML + Bootstrap 5
+	•	CSS Method: CSS Variables (not Sass)
+	•	Responsive: On
+	•	Tag each major element by clicking it in the canvas and assigning a Locofy tag type (Navbar, Section, Card, Button, Form, Footer). This step improves the quality of the generated HTML structure.
+	•	Click Export to Code in the Locofy panel. A download link will appear.
+	•	Download the zip file. Extract it to your USB drive or Desktop into a folder named locofy_export. Do not place it inside your project folder yet.
+
+Option B: Anima
+	•	Search for Anima in the Figma plugin search. Install and open it.
+	•	Create a free account at animaapp.com.
+	•	With your frame selected, open Anima. Choose HTML export mode and enable Bootstrap classes in the settings.
+	•	Click Get Code. Copy the generated HTML into a file named anima_export.html on your USB drive or Desktop.
+
+Mandatory Code Review
+Locofy and Anima generate scaffolding, not production code. Common issues include inline style attributes that override Bootstrap classes, non-semantic wrapper divs, Bootstrap 4 class names instead of Bootstrap 5, missing ARIA attributes, and redundant container nesting. Every line of exported code must be reviewed in Phase 3 before being used in your project.
+
+
+PHASE 2 of 5   |   Project Folder and CDN Setup in VS Code   |   20 minutes
+
+3. Phase 2 - Project Folder and CDN Setup in VS Code
+In this phase you create the project folder structure, set up the files, and link Bootstrap 5 via CDN. No terminal, no Node.js, and no administrator rights are needed. Everything is done through VS Code's file explorer and the text editor.
+3.1 Installing the Live Server Extension in VS Code
+VS Code extensions can be installed per user without administrator rights. The Live Server extension launches a local development server so the browser auto-refreshes whenever you save a file.
+	•	Open VS Code. Click the Extensions icon in the left sidebar (or press Ctrl+Shift+X).
+	•	In the search box, type Live Server.
+	•	Click Install on the extension published by Ritwick Dey. This installs to your user profile only and does not require administrator rights.
+	•	After installation, you will see a Go Live button in the VS Code status bar at the bottom right.
+
+About Live Server
+Live Server runs a lightweight local server at http://127.0.0.1:5500 by default. This is required for some browser security features. You can also open index.html directly in a browser by double-clicking it in File Explorer, which is sufficient for all Bootstrap CDN features used in this drill.
+
+3.2 Creating the Project Folder Structure
+Follow these steps to create your project folder on your USB drive or in your Documents folder:
+	•	Open VS Code. Select File > Open Folder. Navigate to your USB drive or Documents folder and click New Folder. Name the folder student-portfolio. Click Select Folder to open it in VS Code.
+	•	In the VS Code Explorer panel (left sidebar), create the following folder and file structure by right-clicking inside the panel and selecting New Folder or New File:
+
+student-portfolio/
+  index.html     <- Main HTML file (you will build this in Phase 4)
+  css/
+    style.css    <- Your custom styles | Bootstrap CSS variable overrides
+  js/
+    main.js      <- Optional custom JavaScript (scroll, theme toggle)
+  assets/
+    images/           <- Project screenshots and profile photo
+      project1.png
+      project2.png
+      project3.png
+      avatar.png
+  README.md           <- Brief project description (required for GitHub)
+
+	•	To create a folder, right-click in the Explorer panel and select New Folder. To create a file, select New File. Name each file exactly as shown above including the file extension.
+	•	Add placeholder images to the assets/images folder now. You can use any small PNG or JPG files, such as screenshots from previous coursework. Rename them project1.png, project2.png, project3.png, and avatar.png.
+
+3.3 The Bootstrap 5 CDN Links
+Bootstrap 5 is loaded by adding two links in the HTML document: a CSS link in the head element and a JavaScript bundle link at the end of the body element. Both links point to jsDelivr, which is Bootstrap's official CDN partner and one of the fastest free content delivery networks globally.
+Copy the following two snippets carefully. The integrity and crossorigin attributes are security features called Subresource Integrity (SRI) that verify the file has not been tampered with by a third party.
+
+Bootstrap 5 CSS - Place this in the head element
+<!-- Bootstrap 5.3 CSS via jsDelivr CDN -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"
+/>
+Bootstrap 5 JavaScript Bundle - Place just before the closing body tag
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+</script>
+
+Always Verify CDN Links
+CDN links change with each Bootstrap version. The links above are correct for Bootstrap 5.3.8. Always copy CDN links from the official Bootstrap documentation at getbootstrap.com/docs/5.3/getting-started/introduction/ to ensure you have the current integrity hash.
+
+3.4 The Base index.html Template
+Create the base HTML document now. This template includes the Bootstrap CDN links, your Google Font, your custom stylesheet link, the Bootstrap JS bundle, and a link to your main.js file. All portfolio content will be added inside the main element in Phase 4.
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Portfolio of [Your Name], a web development student.">
+  <title>[Your Name] | Portfolio</title>
+ 
+  <!-- Google Font: load before Bootstrap CSS to avoid flash of unstyled text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+ 
+  <!-- Bootstrap 5.3 CSS (CDN) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"
+/>
+
+  <!-- Your custom overrides: must come AFTER Bootstrap CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+ 
+  <!-- Navigation will go here -->
+ 
+  <main id="main-content">
+    <!-- All portfolio sections will go here in Phase 4 -->
+  </main>
+ 
+  <!-- Footer will go here -->
+ 
+  <!-- Bootstrap 5 JS Bundle (CDN) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+</script>
+ 
+  <!-- Custom JavaScript -->
+  <script src="js/main.js"></script>
+ 
+</body>
+</html>
+
+	•	Open index.html in VS Code, paste the template above, and save the file (Ctrl+S).
+	•	Right-click anywhere inside the index.html editor and select Open with Live Server. Your browser should open and display a blank page with no console errors.
+
+3.5 Setting Up GitHub Version Control in VS Code
+VS Code has built-in Git support. You do not need to open a terminal for basic version control operations.
+	•	In VS Code, click the Source Control icon in the left sidebar (the branching icon, or press Ctrl+Shift+G).
+	•	Click Initialize Repository. VS Code creates a local Git repository in your project folder.
+	•	In the Source Control panel, you will see all your new files listed under Changes. Type the message initial: project structure in the commit message box at the top.
+	•	Click the checkmark (Commit) button. If prompted to stage all changes, click Yes.
+	•	Now publish to GitHub: click the Publish Branch button that appears in the Source Control panel. VS Code will prompt you to sign in to your GitHub account if you have not done so.
+	•	Select Public repository when prompted. VS Code creates the repository on GitHub and pushes your first commit automatically.
+
+GitHub Sign-in from a Shared Computer
+When signing in to GitHub from a shared laboratory computer, use your personal GitHub account credentials. After the session ends, sign out of GitHub in the browser and in VS Code by going to File > Preferences > Accounts and removing the GitHub account. This prevents the next student from accessing your repository.
+
+
+PHASE 3 of 5   |   Figma Export Review and Correction   |   25 minutes
+
+4. Phase 3 - Reviewing the Figma-to-Code Export
+In this phase you open the HTML exported by Locofy or Anima in VS Code, identify the issues using the checklist below, and extract the corrected, reusable sections. You will not copy the export file directly into your project. Instead, you will use it as a reference to build clean, standards-compliant Bootstrap 5 HTML.
+4.1 Opening the Export in VS Code
+	•	In VS Code, open the locofy_export folder by selecting File > Open Folder and navigating to where you extracted the zip.
+	•	Open the main HTML file. Examine the code structure section by section.
+	•	Keep both the locofy_export folder and your student-portfolio folder open in separate VS Code windows side by side.
+
+4.2 Common Issues in AI-Generated Bootstrap Code
+Issue Category
+What the Export Produces
+What It Should Be
+Non-semantic wrappers
+<div class='wrapper'> around every section
+<section id='projects'>, <nav>, <main>, <footer>
+Inline style overrides
+style='margin-top: 20px; color: #fff'
+class='mt-3 text-white' (Bootstrap utilities)
+Fixed pixel widths
+style='width: 400px'
+class='col-12 col-md-6 col-lg-4'
+Bootstrap 4 class names
+class='col-xs-12' or data-toggle='collapse'
+class='col-12' and data-bs-toggle='collapse'
+Empty or decorative alt text
+alt='' on informative images
+alt='Screenshot of TaskFlow project dashboard'
+Redundant container nesting
+<div class='container'> inside another container
+One .container per section only
+Missing ARIA on navbar toggle
+<button> with no aria attributes
+aria-controls, aria-expanded, aria-label all present
+Absolute positioning
+position: absolute; top: 120px
+Bootstrap flex and grid utilities
+
+4.3 Corrected Navbar Code
+Compare the export to the corrected version below. Apply the differences to your project:
+<!-- CORRECTED NAVBAR: semantic nav, Bootstrap 5 data attributes, full ARIA -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
+  <div class="container">
+ 
+    <!-- Brand / Logo -->
+    <a class="navbar-brand fw-bold" href="#hero">YourName.dev</a>
+ 
+    <!-- Mobile collapse toggle -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarMain"
+      aria-controls="navbarMain"
+      aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+ 
+    <!-- Nav links -->
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item">
+          <a class="nav-link btn btn-primary text-white px-3 ms-2"
+            href="#contact">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+4.4 Corrected Project Card Code
+<!-- CORRECTED CARD: semantic article, descriptive alt, Bootstrap 5 card -->
+<div class="col-12 col-md-6 col-lg-4">
+  <article class="card h-100 shadow-sm border-0">
+ 
+    <!-- Card image with explicit dimensions for layout stability -->
+    <img
+      src="assets/images/project1.png"
+      class="card-img-top"
+      alt="Screenshot of TaskFlow Kanban project management dashboard"
+      loading="lazy"
+      width="400"
+      height="225">
+ 
+    <div class="card-body d-flex flex-column">
+      <h3 class="card-title h5">TaskFlow Dashboard</h3>
+      <p class="card-text text-body-secondary flex-grow-1">
+        A Kanban-style project management tool built with HTML, CSS,
+        and JavaScript.
+      </p>
+ 
+      <!-- Tech stack badges -->
+      <div class="d-flex gap-2 flex-wrap mb-3">
+        <span class="badge bg-primary-subtle text-primary-emphasis">HTML</span>
+        <span class="badge bg-secondary-subtle text-secondary-emphasis">CSS</span>
+        <span class="badge bg-success-subtle text-success-emphasis">JavaScript</span>
+      </div>
+ 
+      <!-- Action buttons pinned to card bottom via mt-auto -->
+      <div class="mt-auto d-flex gap-2">
+        <a href="#" class="btn btn-primary btn-sm">Live Demo</a>
+        <a href="#" class="btn btn-outline-secondary btn-sm">GitHub</a>
+      </div>
+    </div>
+  </article>
+</div>
+
+
+PHASE 4 of 5   |   Building the Portfolio with Bootstrap 5   |   60 minutes
+
+5. Phase 4 - Building the Portfolio with Bootstrap 5
+In this phase you write the complete portfolio HTML in index.html and apply your custom brand styles in css/style.css. All Bootstrap components are referenced from the CDN. Your style.css file overrides Bootstrap's defaults using CSS custom properties at the :root level.
+5.1 Writing css/style.css - Custom Properties and Overrides
+Bootstrap 5.3 exposes its core design tokens as CSS custom properties on the :root element. Overriding them in your own stylesheet (which is loaded after Bootstrap's CDN link) changes the appearance of Bootstrap components globally without touching Bootstrap's source files and without a Sass compiler.
+Use the hex values you recorded in your Token-to-CSS Mapping Worksheet in Phase 1. The example values below match the Figma token examples from Section 2.4.
+/* css/style.css */
+/* ================================================================
+   STEP 1: Override Bootstrap CSS custom properties at :root.
+   This file is loaded AFTER Bootstrap CDN, so these values
+   take precedence over Bootstrap defaults globally.
+   ================================================================ */
+ 
+:root {
+  /* --- Brand Colors (from your Figma brand/ tokens) --- */
+  --bs-primary:             #2563EB;
+  --bs-primary-rgb:         37, 99, 235;
+  --bs-secondary:           #7C3AED;
+  --bs-secondary-rgb:       124, 58, 237;
+ 
+  /* --- Body Colors (from your Figma neutral/ tokens) --- */
+  --bs-body-color:          #111827;
+  --bs-body-bg:             #F9FAFB;
+ 
+  /* --- Typography --- */
+  /* Replace 'Inter' with whatever Google Font you loaded in index.html */
+  --bs-font-sans-serif:     'Inter', system-ui, -apple-system, sans-serif;
+  --bs-body-font-family:    var(--bs-font-sans-serif);
+  --bs-body-font-size:      1rem;
+  --bs-body-line-height:    1.65;
+ 
+  /* --- Border Radius (change this to distinguish from default Bootstrap) --- */
+  --bs-border-radius:       0.375rem;
+  --bs-border-radius-lg:    0.75rem;
+  --bs-border-radius-pill:  50rem;
+ 
+  /* --- Shadows --- */
+  --bs-box-shadow:          0 4px 16px rgba(0, 0, 0, 0.08);
+  --bs-box-shadow-lg:       0 8px 32px rgba(0, 0, 0, 0.12);
+ 
+  /* --- Portfolio-specific custom properties --- */
+  /* These are NOT Bootstrap variables; they are your own tokens */
+  --portfolio-hero-bg:      linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+  --portfolio-section-gap: 5rem;
+  --portfolio-transition:   0.25s ease;
+}
+ 
+/* ================================================================
+   STEP 2: Dark mode override.
+   When data-bs-theme='dark' is set on the html element,
+   these values replace the light-mode defaults.
+   Toggle it with JavaScript: see js/main.js
+   ================================================================ */
+[data-bs-theme='dark'] {
+  --bs-body-bg:    #0F172A;
+  --bs-body-color: #E2E8F0;
+  --bs-card-bg:    #1E293B;
+  --portfolio-hero-bg: linear-gradient(135deg, #020617 0%, #0F172A 100%);
+}
+ 
+/* ================================================================
+   STEP 3: Component-level custom styles.
+   Use Bootstrap utility classes in HTML first.
+   Add custom CSS here only when utilities are not sufficient.
+   ================================================================ */
+ 
+/* Smooth scrolling for anchor links */
+html {
+  scroll-behavior: smooth;
+}
+ 
+/* Hero section */
+#hero {
+  background: var(--portfolio-hero-bg);
+}
+ 
+/* Project card image: fixed height with cover fit to prevent stretching */
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+ 
+/* Navbar: add a subtle bottom border */
+.navbar {
+  border-bottom: 1px solid var(--bs-border-color);
+}
+ 
+/* Section: consistent vertical padding from custom property */
+.portfolio-section {
+  padding-top:    var(--portfolio-section-gap);
+  padding-bottom: var(--portfolio-section-gap);
+}
+ 
+/* Card hover: lift effect */
+.card {
+  transition: transform var(--portfolio-transition),
+              box-shadow var(--portfolio-transition);
+}
+.card:hover {
+  transform:  translateY(-4px);
+  box-shadow: var(--bs-box-shadow-lg);
+}
+
+5.2 The Complete Portfolio HTML
+Add the following sections inside the main element in index.html. The navbar and footer go outside the main element as shown in the base template from Phase 2. Each section is presented separately below with explanatory comments.
+Navbar (outside main, before it)
+<!-- Paste this immediately before <main id='main-content'> -->
+<nav class="navbar navbar-expand-lg bg-body-tertiary sticky-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#hero">YourName.dev</a>
+    <button class="navbar-toggler" type="button"
+      data-bs-toggle="collapse" data-bs-target="#navbarMain"
+      aria-controls="navbarMain" aria-expanded="false"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+        <li class="nav-item">
+          <a class="btn btn-primary btn-sm ms-2 px-3" href="#contact">Contact</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+Hero Section
+<section id="hero"
+  class="d-flex align-items-center justify-content-center min-vh-100 text-white">
+  <div class="container text-center">
+    <p class="text-uppercase fw-semibold letter-spacing-wide mb-2 opacity-75">
+      Welcome to my portfolio
+    </p>
+    <h1 class="display-1 fw-bold mb-3">[Your Full Name]</h1>
+    <p class="lead fs-3 mb-5 opacity-90">[Your Tagline - e.g. Web Developer and Student]</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="#projects" class="btn btn-primary btn-lg px-5">View My Work</a>
+      <a href="assets/cv.pdf" class="btn btn-outline-light btn-lg px-5"
+        download>Download CV</a>
+    </div>
+  </div>
+</section>
+
+About Section
+<section id="about" class="portfolio-section bg-body-tertiary">
+  <div class="container">
+    <div class="row align-items-center g-5">
+ 
+      <!-- Profile photo column -->
+      <div class="col-12 col-md-4 text-center">
+        <img
+          src="assets/images/avatar.png"
+          alt="Profile photo of [Your Name]"
+          class="img-fluid rounded-circle shadow"
+          style="max-width: 260px;">
+      </div>
+ 
+      <!-- Bio and skills badges column -->
+      <div class="col-12 col-md-8">
+        <h2 class="mb-4">About Me</h2>
+        <p class="lead">
+          Write 2-3 sentences introducing yourself: your program,
+          your interests, and what you are working toward.
+        </p>
+        <p>
+          Write a second paragraph with more detail about your
+          background, hobbies, or career goals.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <span class="badge bg-primary">HTML</span>
+          <span class="badge bg-primary">CSS</span>
+          <span class="badge bg-primary">JavaScript</span>
+          <span class="badge bg-secondary">Bootstrap 5</span>
+          <span class="badge bg-secondary">Figma</span>
+          <span class="badge bg-secondary">Git</span>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+
+Projects Section
+<section id="projects" class="portfolio-section">
+  <div class="container">
+    <h2 class="text-center mb-2">Projects</h2>
+    <p class="text-center text-body-secondary mb-5">
+      A selection of work from my coursework and personal projects.
+    </p>
+ 
+    <!-- row-cols-* creates an equal-width responsive card grid -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+ 
+      <!-- Project Card 1 -->
+      <div class="col">
+        <article class="card h-100 shadow-sm border-0">
+          <img src="assets/images/project1.png"
+            class="card-img-top"
+            alt="Screenshot of [Project 1 Name]"
+            loading="lazy" width="400" height="200">
+          <div class="card-body d-flex flex-column">
+            <h3 class="card-title h5">[Project 1 Name]</h3>
+            <p class="card-text text-body-secondary flex-grow-1">
+              Brief description of what the project does and what you learned.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge bg-primary-subtle text-primary-emphasis">HTML</span>
+              <span class="badge bg-secondary-subtle text-secondary-emphasis">CSS</span>
+            </div>
+            <div class="mt-auto d-flex gap-2">
+              <a href="#" class="btn btn-primary btn-sm">Live Demo</a>
+              <a href="#" class="btn btn-outline-secondary btn-sm">GitHub</a>
+            </div>
+          </div>
+        </article>
+      </div>
+ 
+      <!-- Repeat the col block above for Project 2 and Project 3 -->
+ 
+    </div>
+  </div>
+</section>
+
+Skills Section
+<section id="skills" class="portfolio-section bg-body-tertiary">
+  <div class="container">
+    <h2 class="text-center mb-5">Skills</h2>
+    <div class="row g-5 justify-content-center">
+ 
+      <!-- Languages column -->
+      <div class="col-12 col-md-6 col-lg-5">
+        <h3 class="h5 mb-4">Languages</h3>
+ 
+        <!-- Repeat this block for each skill -->
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-medium">HTML</span>
+            <span class="text-body-secondary small">95%</span>
+          </div>
+          <div class="progress" role="progressbar"
+            aria-label="HTML skill level"
+            aria-valuenow="95" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 95%"></div>
+          </div>
+        </div>
+ 
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-medium">CSS</span>
+            <span class="text-body-secondary small">90%</span>
+          </div>
+          <div class="progress" role="progressbar"
+            aria-label="CSS skill level"
+            aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 90%"></div>
+          </div>
+        </div>
+ 
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-medium">JavaScript</span>
+            <span class="text-body-secondary small">75%</span>
+          </div>
+          <div class="progress" role="progressbar"
+            aria-label="JavaScript skill level"
+            aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar" style="width: 75%"></div>
+          </div>
+        </div>
+ 
+      </div>
+ 
+      <!-- Frameworks column -->
+      <div class="col-12 col-md-6 col-lg-5">
+        <h3 class="h5 mb-4">Tools and Frameworks</h3>
+ 
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-medium">Bootstrap 5</span>
+            <span class="text-body-secondary small">85%</span>
+          </div>
+          <div class="progress" role="progressbar"
+            aria-label="Bootstrap 5 skill level"
+            aria-valuenow="85" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-secondary" style="width: 85%"></div>
+          </div>
+        </div>
+ 
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-medium">Figma</span>
+            <span class="text-body-secondary small">80%</span>
+          </div>
+          <div class="progress" role="progressbar"
+            aria-label="Figma skill level"
+            aria-valuenow="80" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-secondary" style="width: 80%"></div>
+          </div>
+        </div>
+ 
+        <div class="mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="fw-medium">Git and GitHub</span>
+            <span class="text-body-secondary small">70%</span>
+          </div>
+          <div class="progress" role="progressbar"
+            aria-label="Git and GitHub skill level"
+            aria-valuenow="70" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-secondary" style="width: 70%"></div>
+          </div>
+        </div>
+ 
+      </div>
+ 
+    </div>
+  </div>
+</section>
+
+Contact Section
+<section id="contact" class="portfolio-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-7">
+ 
+        <h2 class="text-center mb-2">Get in Touch</h2>
+        <p class="text-center text-body-secondary mb-5">
+          I am open to internship opportunities and project collaborations.
+        </p>
+ 
+        <!-- novalidate disables browser default validation UI -->
+        <!-- Add your own validation logic in main.js if needed -->
+        <form novalidate>
+          <div class="mb-3">
+            <label for="contactName" class="form-label fw-medium">Name</label>
+            <input
+              type="text"
+              class="form-control"
+              id="contactName"
+              placeholder="Your full name"
+              required>
+          </div>
+          <div class="mb-3">
+            <label for="contactEmail" class="form-label fw-medium">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="contactEmail"
+              placeholder="your@email.com"
+              required>
+          </div>
+          <div class="mb-4">
+            <label for="contactMessage" class="form-label fw-medium">Message</label>
+            <textarea
+              class="form-control"
+              id="contactMessage"
+              rows="5"
+              placeholder="Your message here..."
+              required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 py-2">
+            Send Message
+          </button>
+        </form>
+ 
+        <!-- Social links -->
+        <div class="d-flex justify-content-center gap-4 mt-5">
+          <a href="https://github.com/yourusername"
+            class="text-body-secondary text-decoration-none fw-medium"
+            target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/yourusername"
+            class="text-body-secondary text-decoration-none fw-medium"
+            target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:you@email.com"
+            class="text-body-secondary text-decoration-none fw-medium">Email</a>
+        </div>
+ 
+      </div>
+    </div>
+  </div>
+</section>
+
+Footer (outside main, after it)
+<!-- Paste this immediately after </main> -->
+<footer class="py-4 bg-body-tertiary border-top">
+  <div class="container d-flex flex-column flex-md-row
+    justify-content-between align-items-center gap-2">
+    <p class="mb-0 text-body-secondary small">
+      Built with Bootstrap 5. Hosted on Vercel.
+    </p>
+    <p class="mb-0 text-body-secondary small">
+      [Your Name] &copy; 2026
+    </p>
+  </div>
+</footer>
+
+5.3 Writing js/main.js
+The main.js file handles optional enhancements. Bootstrap's navbar collapse and ScrollSpy components activate automatically from the CDN bundle as long as the correct data-bs-* attributes are present in the HTML. The following additions are recommended:
+// js/main.js
+// Bootstrap JS is loaded via CDN bundle and activates automatically.
+// This file adds optional portfolio-specific enhancements.
+ 
+// --- ScrollSpy: highlights the active nav link as the user scrolls ---
+// Requires data-bs-spy='scroll' on the body element.
+// Add this attribute to your <body> tag:
+//   <body data-bs-spy='scroll' data-bs-target='#navbarMain' data-bs-offset='80'>
+ 
+// --- Dark Mode Toggle ---
+// Add a button with id='theme-toggle' anywhere in your HTML
+// Example: <button id='theme-toggle' class='btn btn-sm btn-outline-secondary'>
+//            Dark Mode</button>
+const themeToggle = document.getElementById('theme-toggle');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const html = document.documentElement;
+    const current = html.getAttribute('data-bs-theme') || 'light';
+    html.setAttribute('data-bs-theme', current === 'dark' ? 'light' : 'dark');
+    themeToggle.textContent = current === 'dark' ? 'Dark Mode' : 'Light Mode';
+  });
+}
+ 
+// --- Active nav link on scroll (manual fallback) ---
+// If ScrollSpy does not activate, use this Intersection Observer approach.
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+ 
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle(
+          'active',
+          link.getAttribute('href') === '#' + entry.target.id
+        );
+      });
+    }
+  });
+}, { threshold: 0.4 });
+ 
+sections.forEach(section => observer.observe(section));
+
+5.4 Bootstrap 5 Best Practices for CDN Projects
+Rule
+Correct Approach
+Common Mistake to Avoid
+1
+Load your style.css after the Bootstrap CDN link so your overrides take effect
+Loading style.css before Bootstrap means Bootstrap overwrites your custom properties
+2
+Use Bootstrap utility classes for layout and spacing (mt-4, gap-3, d-flex)
+Writing custom margin and padding CSS for every element
+3
+Use data-bs-* attributes (data-bs-toggle, data-bs-target) for JS components
+Using Bootstrap 4's data-toggle and data-target attributes which are removed in BS5
+4
+Apply mobile-first breakpoints: col-12 col-md-6 col-lg-4
+Starting with desktop layout and overriding for mobile
+5
+Include aria-label, aria-controls, and aria-expanded on interactive elements
+Interactive elements with no accessible text or attributes
+6
+Use row-cols-* utilities for card grids: row row-cols-1 row-cols-md-3
+Manually calculating column widths for equal card layouts
+7
+Use semantic HTML5 elements: section, article, nav, main, footer
+Wrapping everything in generic div elements
+8
+Apply h-100 and d-flex flex-column to make all cards in a row equal height
+Cards in a row collapsing to different heights based on content length
+
+
+PHASE 5 of 5   |   Git Version Control and Vercel Deployment   |  20 mins
+
+6. Phase 5 - GitHub and Vercel Deployment
+In this phase you commit all completed work to GitHub and connect the repository to Vercel for free, automatic edge deployment. Because the project is a static site with no build step, Vercel deploys it directly: it reads the files from GitHub and publishes them to its global CDN within seconds.
+6.1 Committing Completed Work in VS Code
+	•	Save all open files in VS Code (Ctrl+K then Ctrl+S to save all files at once, or Ctrl+S individually).
+	•	Click the Source Control icon in the left sidebar (Ctrl+Shift+G).
+	•	You will see all modified files listed under Changes. Review the list to confirm index.html, css/style.css, js/main.js, and the assets folder are all present.
+	•	Click the + icon next to each file or click the + Stage All Changes button to stage everything.
+	•	In the Message box at the top of the panel, type a descriptive commit message such as: feat: complete portfolio with all six sections
+	•	Click the Commit button (checkmark).
+	•	Click the Sync Changes (push) button, or click the three-dot menu and select Push. Your code is now on GitHub.
+	•	Open your repository on github.com and confirm the files are visible. Verify that index.html, css/style.css, and js/main.js are all at the root level of the repository. Vercel requires index.html to be at the root.
+
+6.2 Deploying to Vercel
+Vercel's free Hobby plan supports unlimited static site deployments with no bandwidth limits for personal projects. It detects that no build command is needed for a plain HTML project and deploys the repository files directly.
+	•	Open a new browser tab and navigate to vercel.com. Click Sign Up and select Continue with GitHub. Authorize the Vercel GitHub application when prompted.
+	•	In the Vercel dashboard, click the Add New button and select Project.
+	•	In the Import Git Repository panel, find your student-portfolio repository and click Import.
+	•	On the Configure Project screen, verify the following settings are present. Vercel auto-detects these for plain HTML projects:
+
+Setting
+Correct Value
+Notes
+Framework Preset
+Other (no framework)
+Select this if Vite or Next.js is incorrectly detected
+Build Command
+(leave blank)
+No build step is needed for a CDN-based project
+Output Directory
+(leave blank or ./)
+Vercel serves from the repository root
+Install Command
+(leave blank)
+No npm install is needed
+
+	•	Click Deploy. Vercel builds and deploys the site in approximately 10 to 20 seconds.
+	•	When the deployment completes, Vercel displays a live URL in the format: student-portfolio-yourname.vercel.app. Click Visit to open your live site.
+	•	Copy this URL. It is your submission link.
+
+6.3 Continuous Deployment
+After the initial deployment, every push from VS Code to the main branch on GitHub automatically triggers a new Vercel deployment. The update goes live within 15 to 30 seconds. This is the standard continuous deployment workflow used in professional web development.
+Standard workflow for each update after initial deployment:
+ 
+1. Edit files in VS Code
+2. Save files (Ctrl+S)
+3. Open Source Control panel (Ctrl+Shift+G)
+4. Stage changes (click + next to each file or Stage All)
+5. Write a commit message (e.g. style: update hero background color)
+6. Click Commit
+7. Click Sync Changes (Push)
+8. Vercel detects the new commit and redeploys automatically
+9. Verify the live URL in the browser (allow 15-30 seconds)
+
+Commit Message Conventions
+Use short prefixes to categorize commits. feat: for new sections or features. fix: for bug corrections. style: for visual-only CSS changes. docs: for README changes. chore: for file cleanup and reorganization. Example: style: adjust hero section typography and spacing
+
+6.4 Post-Deployment Checklist
+Test your live Vercel URL on both a desktop browser and a mobile browser before submitting. Mark each item as Pass or Fail.
+
+No.
+Checklist Item
+Pass / Fail
+1
+Site loads at the Vercel URL with no console errors (check DevTools, press F12)
+
+2
+Navbar is visible and sticky: it remains at the top when scrolling down
+
+3
+Navbar collapse menu opens and closes correctly at 375px viewport width
+
+4
+Each nav link scrolls smoothly to its corresponding section
+
+5
+Hero section fills the full viewport height on desktop and mobile
+
+6
+All three project cards display at equal height in a three-column row on desktop
+
+7
+Cards stack to a single column on a 375px mobile viewport
+
+8
+All card images display correctly and are not stretched or distorted
+
+9
+All six progress bars in the Skills section are visible and correctly sized
+
+10
+Contact form inputs have visible labels above each field
+
+11
+All images have descriptive alt text (inspect with DevTools > Elements)
+
+12
+Page title in the browser tab shows your name (not the default Vite title)
+
+13
+Google Fonts are loading: the body text uses your chosen font, not a fallback
+
+14
+Custom CSS properties are active: brand color appears on buttons and progress bars
+
+15
+Google Lighthouse Accessibility score is 90 or above (run from DevTools > Lighthouse)
+
+
+Running Google Lighthouse
+Open your live Vercel URL in Chrome. Press F12 to open DevTools. Click the Lighthouse tab (you may need to click >> to find it). Select Mobile under Device. Check Performance and Accessibility. Click Analyze page load. A score of 90 or above in both categories is the target for this drill.
+
+
+7. Grading Rubric
+This drill is graded on a 100-point scale. Each of the five criteria is scored from 1 (Beginning) to 4 (Excellent) and then weighted as shown.
+
+Criterion
+Excellent (4)
+Proficient (3)
+Developing (2)
+Beginning (1)
+Points
+Figma Workflow (20 pts)
+Wireframe complete with all sections, all design tokens defined and documented, plugin export downloaded and referenced in Phase 3
+Wireframe complete with most sections, most tokens defined
+Wireframe partially complete, tokens missing or undocumented
+No Figma file submitted or file is empty
+HTML Quality (25 pts)
+Fully semantic HTML5 structure, correct Bootstrap 5 data-bs-* attributes, no inline style overrides, descriptive alt text on all images
+Mostly semantic, minor Bootstrap 4 attribute remnants, one or two inline styles
+Mixed Bootstrap 4 and 5 classes, several inline styles, generic alt text
+No Bootstrap classes, layout broken, missing landmarks
+CSS Custom Properties (20 pts)
+style.css overrides all five documented tokens, card hover and section gap custom properties present, dark mode overrides implemented
+Most token overrides present, minor properties missing
+Only one or two overrides present, rest uses Bootstrap defaults unchanged
+No style.css overrides, CDN Bootstrap with no customization
+Responsiveness (20 pts)
+Correct layout at 375px, 768px, and 1440px viewports; navbar collapse works on mobile; cards use row-cols-* pattern
+Responsive at two of three breakpoints, minor overflow at one size
+Layout responsive on mobile only or desktop only
+Fixed-width layout, not responsive at any breakpoint
+Deployment (15 pts)
+Live Vercel URL submitted, index.html at repository root, GitHub repository linked, Lighthouse Accessibility 90+
+Live URL submitted, Lighthouse 80-89
+Live URL submitted but loads with errors or Lighthouse below 80
+No live URL or deployment fails to build
+
+Total Points
+100
+Passing Grade
+70 / 100 (70%)
+Submission Items
+1. Live Vercel URL   2. GitHub repository URL   3. Figma file share link (View access)
+Deadline
+End of laboratory session. All three links submitted via the course portal.
+
+
+8. Quick Reference
+8.1 Bootstrap 5 Grid Breakpoints
+Name
+Class Prefix
+Min Width
+Container Width
+Typical Use
+Default (xs)
+col-
+< 576px
+None (fluid)
+Full-width mobile layout
+Small (sm)
+col-sm-
+576px
+540px
+Large phone landscape
+Medium (md)
+col-md-
+768px
+720px
+Tablet and small laptop
+Large (lg)
+col-lg-
+992px
+960px
+Standard desktop
+X-Large (xl)
+col-xl-
+1200px
+1140px
+Wide desktop
+XX-Large (xxl)
+col-xxl-
+1400px
+1320px
+Ultra-wide desktop
+
+8.2 Key Bootstrap 5 Utility Classes for Portfolios
+Category
+Class or Pattern
+What It Does
+Section spacing
+py-5
+Vertical padding top and bottom (3rem)
+Custom spacing
+portfolio-section (your own class)
+Uses var(--portfolio-section-gap) for consistency
+Flex centering
+d-flex align-items-center justify-content-center
+Full flex center on both axes
+Full-height section
+min-vh-100
+Section fills at least the full viewport height
+Card grid
+row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4
+Responsive equal-width card columns with gap
+Equal card height
+h-100 d-flex flex-column on .card
+All cards in a row stretch to the same height
+Pin to card bottom
+mt-auto on a child inside flex-column
+Pushes buttons to the bottom of every card
+Text color
+text-body-secondary
+Muted gray text using BS5 color token
+Sticky nav
+sticky-top on nav
+Navbar stays at viewport top while scrolling
+Badge colors
+bg-primary-subtle text-primary-emphasis
+Accessible low-contrast badge (Bootstrap 5.3+)
+Button sizes
+btn btn-primary btn-lg px-5
+Large primary button with extra horizontal padding
+Form label
+form-label fw-medium
+Label with medium font weight above each input
+Image fit
+object-fit: cover in CSS
+Prevents card images from stretching
+
+8.3 CSS Custom Property Reference
+Bootstrap CSS Property
+Controls
+Example Override
+--bs-primary
+Buttons, links, active states, progress bar fill
+--bs-primary: #2563EB;
+--bs-secondary
+Secondary buttons and badges
+--bs-secondary: #7C3AED;
+--bs-body-color
+All default text
+--bs-body-color: #111827;
+--bs-body-bg
+Page background color
+--bs-body-bg: #F9FAFB;
+--bs-body-font-family
+All text font family
+--bs-body-font-family: 'Inter', sans-serif;
+--bs-card-bg
+Card background fill
+--bs-card-bg: #FFFFFF;
+--bs-border-radius
+Buttons, inputs, cards
+--bs-border-radius: 0.375rem;
+--bs-border-color
+Borders on cards, inputs, and dividers
+--bs-border-color: #D1D5DB;
+--bs-box-shadow
+Default card and component shadow
+--bs-box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+
+
+9. Common Issues and Troubleshooting
+Problem
+Likely Cause
+Solution
+Page is unstyled: no Bootstrap formatting visible
+Bootstrap CDN link is missing or typed incorrectly
+Open DevTools (F12) > Network tab. Refresh the page. Look for bootstrap.min.css. If it shows as red (failed), verify the CDN link in index.html matches exactly the link from getbootstrap.com
+Custom colors are not applying
+style.css is loaded before the Bootstrap CDN link
+In index.html, move the Bootstrap CDN link tag above your style.css link tag. Your overrides must load after Bootstrap.
+Navbar toggle button does nothing on mobile
+Bootstrap JS bundle CDN link is missing
+Confirm the script tag for bootstrap.bundle.min.js is present just before the closing body tag. Check DevTools > Network for load errors.
+Bootstrap 4 data-toggle attribute not working
+Bootstrap 5 removed data-toggle; it is now data-bs-toggle
+Replace all data-toggle with data-bs-toggle and all data-target with data-bs-target throughout index.html
+Cards in a row are different heights
+h-100 class missing from card or d-flex flex-column not applied
+Add class='card h-100' to every card element and d-flex flex-column to the card-body div
+Images are stretching or distorted in cards
+No object-fit rule applied to card images
+In style.css add: .card-img-top { height: 200px; object-fit: cover; }
+Vercel shows 404 on deployment
+index.html is not at the repository root level
+In VS Code Explorer, confirm index.html is at the top level of student-portfolio, not inside a subfolder. Recommit and push.
+Google Fonts are not loading on the live site
+The Google Fonts link tag is missing from the head element
+Ensure the Google Fonts link tag appears in the head of index.html, above the Bootstrap CDN link, and that the font name in --bs-body-font-family matches exactly.
+Smooth scroll does not work
+scroll-behavior: smooth missing from CSS
+Add html { scroll-behavior: smooth; } to the top of style.css
+Live Server extension not available
+Extension not installed, or VS Code running from a read-only location
+Install Live Server from the Extensions panel. Alternatively, double-click index.html in File Explorer to open it directly in the browser. All CDN features work with file:// protocol.
+
+
+10. Reference Links
+All tools listed below are free. No credit card or paid subscription is required for any resource used in this drill.
+
+Tool or Resource
+URL
+Free Tier Details
+Bootstrap 5 Docs
+getbootstrap.com/docs/5.3
+Full documentation, CDN links, component examples
+Bootstrap Icons
+icons.getbootstrap.com
+Free SVG icon library. Link via CDN or copy SVG inline.
+jsDelivr CDN
+jsdelivr.com
+CDN provider for Bootstrap. No account required.
+Figma
+figma.com
+Free Starter plan: unlimited personal files, plugins, Dev Mode
+Locofy Lightning
+locofy.ai
+Free tier: Figma plugin, Bootstrap 5 HTML export
+Anima
+animaapp.com
+Free tier: Figma plugin, HTML and CSS export
+VS Code
+code.visualstudio.com
+Free, open source. Pre-installed in most lab environments.
+Live Server (extension)
+VS Code Extensions panel: search Live Server
+Free, user-level install, no admin rights needed
+GitHub
+github.com
+Free public and private repositories for personal accounts
+Vercel
+vercel.com
+Free Hobby plan: unlimited static deployments, global CDN
+Google Fonts
+fonts.google.com
+Free web fonts with variable font support
+Coolors
+coolors.co
+Free color palette generator for choosing brand colors
+axe DevTools
+chrome.google.com/webstore (search axe)
+Free browser extension for accessibility auditing
+Google Lighthouse
+Built into Chrome DevTools (F12 > Lighthouse)
+Free performance and accessibility auditing tool
+Bootstrap 5 Snippets
+VS Code Extensions panel: search BS5 Snippets
+Free VS Code extension for Bootstrap 5 class autocomplete
+
